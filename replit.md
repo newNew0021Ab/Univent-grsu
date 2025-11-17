@@ -105,13 +105,42 @@ npm run dev
 
 Сервер запустится на `http://localhost:5000`
 
-## API Endpoints (в разработке)
+## API Endpoints (реализовано ✅)
 
 - `POST /api/auth/login` - Вход в систему
-- `GET /api/events` - Получить список мероприятий
-- `POST /api/events` - Создать мероприятие
-- `POST /api/registrations` - Регистрация на мероприятие
-- `GET /api/stats` - Статистика для администратора
+- `GET /api/auth/me?userId={id}` - Получить текущего пользователя
+- `GET /api/events` - Получить список всех мероприятий
+- `GET /api/events/:id` - Получить мероприятие по ID
+- `POST /api/events` - Создать новое мероприятие (с валидацией Zod)
+- `PUT /api/events/:id` - Обновить мероприятие
+- `DELETE /api/events/:id` - Удалить мероприятие
+- `GET /api/organizer/:organizerId/events` - Получить мероприятия организатора
+- `GET /api/registrations/user/:userId` - Получить регистрации пользователя
+- `GET /api/registrations/event/:eventId` - Получить участников мероприятия
+- `POST /api/registrations` - Зарегистрироваться на мероприятие
+- `DELETE /api/registrations/:id` - Отменить регистрацию
+- `PATCH /api/registrations/:id/attendance` - Отметить присутствие
+- `GET /api/stats` - Статистика для администратора (живые данные)
+- `GET /api/portfolio/:userId` - Получить портфолио студента
+
+## Статус интеграции
+
+✅ **Frontend полностью интегрирован с Backend**
+- EventCalendar использует TanStack Query для загрузки событий
+- Регистрация на мероприятия работает через API
+- CreateEvent с react-hook-form + zodResolver для валидации
+- AdminDashboard загружает реальную статистику
+- Все формы с обработкой loading/error states
+
+✅ **E2E тестирование пройдено**
+- Навигация и переключение ролей
+- Регистрация студента на мероприятие
+- Создание мероприятия организатором
+- Просмотр статистики администратором
+
+✅ **Data-testid атрибуты добавлены**
+- Все интерактивные элементы (кнопки, инпуты)
+- Все карточки и списки для автоматизированного тестирования
 
 ## Планы развития
 
